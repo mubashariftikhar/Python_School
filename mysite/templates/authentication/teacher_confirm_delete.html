@@ -1,0 +1,21 @@
+{% extends 'authentication/base.html' %}
+
+{% block page_title %}Delete Teacher{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-danger text-white">
+        <h4>Confirm Delete</h4>
+    </div>
+    <div class="card-body">
+        <p>Are you sure you want to delete teacher <strong>{{ teacher.user.get_full_name|default:teacher.user.username }}</strong> ({{ teacher.employee_id }})?</p>
+        <p class="text-danger">This action cannot be undone!</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Yes, Delete</button>
+            <a href="{% url 'authentication:teacher_list' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,8 @@
+Django>=5.2.7
+mysqlclient>=2.2.0
+
+# Alternative MySQL driver for Windows (easier to install):
+# PyMySQL>=1.1.0
+# Note: If using PyMySQL, add this to mysite/__init__.py:
+# import pymysql
+# pymysql.install_as_MySQLdb()p
